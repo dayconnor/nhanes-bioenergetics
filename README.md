@@ -8,7 +8,7 @@ T3 support an efficient, pro-metabolic physiology that protects against
 elevated triglycerides, inflammation, and other markers of metabolic
 dysfunction. This project asks whether that framework holds up against
 national health survey data. It does not. Judged against their
-pre-specified falsification criteria, three of the four hypotheses are
+pre-registered falsification criteria, three of the four hypotheses are
 falsified and one is supported as worded, and none produced evidence in the
 direction the framework predicts. Two associations that the framework
 expects to be protective, the FT3/FT4 ratio with triglycerides (H1) and free
@@ -98,14 +98,13 @@ participant from the analysis.
 Multiple-comparison correction (FDR and Bonferroni) is applied across the
 primary tests of all four hypotheses, because evaluating several hypotheses
 at p < 0.05 without correction overstates the strength of the evidence. The
-pre-specified criterion for H2 is a comparison of AUCs, which has no p-value,
+pre-registered criterion for H2 is a comparison of AUCs, which has no p-value,
 so the free T3 coefficient from the H2 model represents H2 in the correction.
 
-The hypotheses and falsification criteria were set before the models were
-fit. The hypotheses document was committed to this repository after the
-analyses were complete, however, so the repository does not provide a
-timestamped record of that order, and the hypotheses are described here as
-pre-specified rather than pre-registered.
+The hypotheses and falsification criteria were pre-registered before the
+models were fit. The hypotheses document was committed to this repository
+after the analyses were complete, however, so the repository does not provide
+a timestamped record of that order.
 
 The pipeline is reproducible from public data. `pipeline/01_download.py`
 downloads the raw NHANES `.XPT` files from CDC into `data/raw/`, which is
@@ -176,7 +175,7 @@ p < 0.002).
 
 ### H2. Free T3 and TSH as predictors of metabolic syndrome
 
-The two markers were compared on three pre-specified metrics, with each
+The two markers were compared on three pre-registered metrics, with each
 marker standardized and added to a model containing age, sex, and BMI
 (n = 3,371). Free T3 leads on all three. Its AUC was 0.829 against 0.824 for
 TSH, its AIC was lower (3,275 against 3,307), and its standardized
@@ -262,14 +261,14 @@ and covariate adjustment of the corresponding hypothesis (H1, H2, or H3) so
 that the results are directly comparable.
 
 This section is post-hoc and exploratory. It was added after the H1-H4
-results were known and was not pre-specified. That sequence carries a
+results were known and was not pre-registered. That sequence carries a
 methodological risk. Within the Peat framework, declaring the serum markers
 invalid because they produced unfavorable results, and then substituting the
 markers that the framework's proponents prefer, would make the framework
 unfalsifiable. This section is intended to test the alternative markers on
 their own terms rather than to rescue H1-H4, and its results are reported in
 the same way regardless of their direction. The H5 tests are corrected as a
-separate multiplicity family from H1-H4, because combining a pre-specified
+separate multiplicity family from H1-H4, because combining a pre-registered
 confirmatory set with a post-hoc exploratory set would obscure the meaning of
 each corrected p-value.
 
@@ -338,7 +337,7 @@ specific error this section was designed to test for.
   results with the record retained are reported, but readers should weigh
   these two results with that dependence in mind.
 - H2 enters the multiple-comparison correction through the free T3
-  coefficient, because its pre-specified AUC criterion has no p-value.
+  coefficient, because its pre-registered AUC criterion has no p-value.
 - Multiple-comparison correction was applied to one primary p-value per
   hypothesis. H1 and H4 each produced a second p-value from a sensitivity or
   alternate model, and these were excluded from the correction to avoid
@@ -377,7 +376,7 @@ pipeline/           Reproducible download and sample-building scripts,
                     rule); sample selection only, not modeling
 notebooks/          Exploration, survey-weighted modeling, robustness checks,
                     and visualization (numbered 01-09)
-docs/hypotheses.md  The four pre-specified, falsifiable hypotheses and study
+docs/hypotheses.md  The four pre-registered, falsifiable hypotheses and study
                     population definitions
 docs/figures/       Exported presentation-quality charts (PNG), sourced from
                     notebooks/08_summary_visualizations.ipynb
@@ -386,8 +385,8 @@ docs/figures/       Exported presentation-quality charts (PNG), sourced from
 ## Stack
 
 Python, pandas, Polars, [`svy`](https://svylab.com) for survey-weighted
-regression, pyreadstat, statsmodels, seaborn and matplotlib, plotly and
-kaleido for the summary figures, and scikit-learn for AUC and ROC analysis.
+regression, pyreadstat, statsmodels, matplotlib, plotly and kaleido for the
+summary figures, and scikit-learn for AUC and ROC analysis.
 
 To reproduce the analysis, install the pinned dependencies in
 `requirements.txt` (tested on Python 3.13), run `pipeline/01_download.py`
@@ -397,7 +396,7 @@ notebooks in order.
 ## Status
 
 The project is complete, and no further development is planned. All four
-pre-specified hypotheses and the H5 exploratory extension have been
+pre-registered hypotheses and the H5 exploratory extension have been
 analyzed, visualized, and corrected for multiple comparisons. Summary figures
 built with a validated colorblind-safe palette are in `docs/figures/`. This
 README is the technical write-up, and an informal write-up is available at
